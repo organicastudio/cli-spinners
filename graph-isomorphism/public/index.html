@@ -357,10 +357,10 @@
         </div>
 
         <div class="tabs">
-            <button class="tab active" onclick="switchTab('playground')">API Playground</button>
-            <button class="tab" onclick="switchTab('algorithms')">Algorithms</button>
-            <button class="tab" onclick="switchTab('visualizer')">Graph Visualizer</button>
-            <button class="tab" onclick="switchTab('docs')">Documentation</button>
+            <button class="tab active" data-tab="playground" onclick="switchTab('playground')">API Playground</button>
+            <button class="tab" data-tab="algorithms" onclick="switchTab('algorithms')">Algorithms</button>
+            <button class="tab" data-tab="visualizer" onclick="switchTab('visualizer')">Graph Visualizer</button>
+            <button class="tab" data-tab="docs" onclick="switchTab('docs')">Documentation</button>
         </div>
 
         <div id="playground" class="tab-content active">
@@ -487,7 +487,7 @@ docker-compose down
             ],
             prim: [
                 { edges: [['A','B',4], ['A','C',2], ['B','C',1], ['C','D',3]], start: 'A' },
-                { edges: [['A','B',2], ['A','C',3], ['B','C',1], ['B','D',4], ['C','D',5']], start: 'A' },
+                { edges: [['A','B',2], ['A','C',3], ['B','C',1], ['B','D',4], ['C','D',5]], start: 'A' },
                 { edges: [['X','Y',7], ['Y','Z',5], ['X','Z',12]], start: 'X' }
             ],
             kruskal: [
@@ -614,7 +614,7 @@ docker-compose down
             document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-            event.target.classList.add('active');
+            document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
             document.getElementById(tabName).classList.add('active');
         }
 

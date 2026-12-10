@@ -604,10 +604,10 @@ code {
 
     <!-- Tabs -->
     <div class="tabs">
-      <div class="tab active" onclick="switchTab('terminal')">Terminal</div>
-      <div class="tab" onclick="switchTab('algorithms')">Algorithms</div>
-      <div class="tab" onclick="switchTab('visualizer')">Visualizer</div>
-      <div class="tab" onclick="switchTab('docs')">Documentation</div>
+      <div class="tab active" data-tab="terminal" onclick="switchTab('terminal')">Terminal</div>
+      <div class="tab" data-tab="algorithms" onclick="switchTab('algorithms')">Algorithms</div>
+      <div class="tab" data-tab="visualizer" onclick="switchTab('visualizer')">Visualizer</div>
+      <div class="tab" data-tab="docs" onclick="switchTab('docs')">Documentation</div>
     </div>
 
     <!-- Terminal Tab -->
@@ -772,7 +772,7 @@ async function loadAlgorithms() {
 function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
-  event.target.classList.add('active');
+  document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
   document.getElementById(tab).classList.add('active');
 }
 
